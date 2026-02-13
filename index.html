@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Aliyah Tersayang ❤️</title>
+    <style>
+        :root {
+            --warna-bg: #8b0000;
+            --warna-aksen: #ff4d4d;
+            --warna-pink: #ffb6c1;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--warna-bg);
+            font-family: 'Segoe UI', cursive, sans-serif;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Hujan Emoji Lucu */
+        .floating-emoji {
+            position: absolute;
+            top: -50px;
+            animation: fall linear forwards;
+            z-index: 0;
+            font-size: 1.5rem;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* Container Utama */
+        .container {
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 500px;
+        }
+
+        /* Styling Foto Poster */
+        .poster-img {
+            width: 90%;
+            max-width: 350px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 4px solid var(--warna-pink);
+            animation: float 3s infinite ease-in-out;
+            margin-top: 20px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.02); }
+        }
+
+        h1 { font-size: 2rem; text-shadow: 2px 2px var(--warna-aksen); margin-top: 30px; }
+
+        .typing-text {
+            font-size: 1.1rem;
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            line-height: 1.6;
+            border-left: 5px solid var(--warna-pink);
+        }
+
+        /* Tombol Peluk */
+        .btn-peluk {
+            background: white;
+            color: var(--warna-bg);
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+        .btn-peluk:hover {
+            transform: scale(1.1);
+            background: var(--warna-pink);
+        }
+
+        /* Overlay Pelukan */
+        #hug-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(139, 0, 0, 0.9);
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hug-animation { font-size: 100px; animation: heartbeat 1s infinite; }
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .footer { margin-top: 30px; font-size: 0.8rem; opacity: 0.7; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Happy Valentine, Aliyah! ✨</h1>
+        
+        <img src="special valentine.png" alt="Valentine Kita" class="poster-img">
+
+        <div class="typing-text">
+            "Hai Cantik, mungkin aku nggak setiap saat bisa kasih kejutan. Tapi lewat website kecil ini, aku mau bilang kalau kamu adalah hal paling berharga yang aku punya. Makasih ya sudah jadi rumah buat hatiku. ❤️"
+        </div>
+
+        <button class="btn-peluk" onclick="kasihPeluk()">KLIK UNTUK PELUK 🤗</button>
+        
+        <p class="footer">Dibuat dengan cinta oleh Putra untuk Aliyah 👫</p>
+    </div>
+
+    <div id="hug-overlay" onclick="tutupPeluk()">
+        <div class="hug-animation">🫂❤️</div>
+        <h2 style="color: white;">Peluk Online Terkirim!</h2>
+        <p>(Klik di mana saja untuk kembali)</p>
+    </div>
+
+    <script>
+        // Membuat hujan emoji lucu (🧸, ✨, ❤️, 💖)
+        function createEmoji() {
+            const emojis = ['❤️', '💖', '✨', '🧸', '🌸', '🍭'];
+            const emoji = document.createElement('div');
+            emoji.classList.add('floating-emoji');
+            emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            emoji.style.left = Math.random() * 100 + 'vw';
+            emoji.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(emoji);
+            setTimeout(() => { emoji.remove(); }, 5000);
+        }
+        setInterval(createEmoji, 200);
+
+        function kasihPeluk() {
+            document.getElementById('hug-overlay').style.display = 'flex';
+        }
+
+        function tutupPeluk() {
+            document.getElementById('hug-overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
